@@ -1,0 +1,6 @@
+framework module PageKit {
+  umbrella header "PageKit-umbrella.h"
+
+  export *
+  module * { export * }
+}

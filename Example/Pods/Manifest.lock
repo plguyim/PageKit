@@ -1,0 +1,16 @@
+PODS:
+  - PageKit (0.1.0)
+
+DEPENDENCIES:
+  - PageKit (from `../`)
+
+EXTERNAL SOURCES:
+  PageKit:
+    :path: "../"
+
+SPEC CHECKSUMS:
+  PageKit: 04aab75536bc6cca8cdcf61d69e9c7a0e1765f3b
+
+PODFILE CHECKSUM: 74b1909d48af094afd6bf48dad6f802223cd2b72
+
+COCOAPODS: 1.16.2
