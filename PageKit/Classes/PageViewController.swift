@@ -33,16 +33,16 @@ public protocol PageViewControllerDelegate: AnyObject {
 
 extension PageViewControllerDelegate {
     
-    func pageViewController(_ pageViewController: PageViewController,
-                            withProcess process: CGFloat,
-                            from fromViewController: UIViewController,
-                            to toViewController: UIViewController?) {}
+    public func pageViewControllerDidTransition(_ pageViewController: PageViewController,
+                                         withProcess process: CGFloat,
+                                         from fromViewController: UIViewController,
+                                         to toViewController: UIViewController?) {}
     
-    func pageViewControllerWillBeginTransition(_ pageViewController: PageViewController,
+    public func pageViewControllerWillBeginTransition(_ pageViewController: PageViewController,
                                                from fromViewController: UIViewController,
                                                to toViewController: UIViewController?) {}
     
-    func pageViewControllerDidEndTransition(_ pageViewController: PageViewController,
+    public func pageViewControllerDidEndTransition(_ pageViewController: PageViewController,
                                             from fromViewController: UIViewController,
                                             to targetViewController: UIViewController?) {}
     
@@ -305,6 +305,7 @@ extension PageViewController {
     
     public override func viewDidLoad() {
         super.viewDidLoad()
+        
         view.clipsToBounds = true
         
         scrollView.delegate = self

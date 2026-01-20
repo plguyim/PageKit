@@ -1,8 +1,14 @@
 PODS:
   - PageKit (0.1.0)
+  - SnapKit (5.6.0)
 
 DEPENDENCIES:
   - PageKit (from `../`)
+  - SnapKit
+
+SPEC REPOS:
+  trunk:
+    - SnapKit
 
 EXTERNAL SOURCES:
   PageKit:
@@ -10,7 +16,8 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   PageKit: bd081bc2dd47d968f65b96dfb6bf381db3063012
+  SnapKit: e01d52ebb8ddbc333eefe2132acf85c8227d9c25
 
-PODFILE CHECKSUM: 74b1909d48af094afd6bf48dad6f802223cd2b72
+PODFILE CHECKSUM: 1e1d3e7f80fb37497903d1cdc7d9edf24fcd1282
 
 COCOAPODS: 1.16.2
