@@ -34,3 +34,48 @@ Carthage/Build
 # `pod install` in .travis.yml
 #
 # Pods/
+Example/Pods/SnapKit/README.md
+Example/Pods/SnapKit/Sources/Constraint.swift
+Example/Pods/SnapKit/Sources/ConstraintAttributes.swift
+Example/Pods/SnapKit/Sources/ConstraintConfig.swift
+Example/Pods/SnapKit/Sources/ConstraintConstantTarget.swift
+Example/Pods/SnapKit/Sources/ConstraintDescription.swift
+Example/Pods/SnapKit/Sources/ConstraintDirectionalInsets.swift
+Example/Pods/SnapKit/Sources/ConstraintDirectionalInsetTarget.swift
+Example/Pods/SnapKit/Sources/ConstraintDSL.swift
+Example/Pods/SnapKit/Sources/ConstraintInsets.swift
+Example/Pods/SnapKit/Sources/ConstraintInsetTarget.swift
+Example/Pods/SnapKit/Sources/ConstraintItem.swift
+Example/Pods/SnapKit/Sources/ConstraintLayoutGuide+Extensions.swift
+Example/Pods/SnapKit/Sources/ConstraintLayoutGuide.swift
+Example/Pods/SnapKit/Sources/ConstraintLayoutGuideDSL.swift
+Example/Pods/SnapKit/Sources/ConstraintLayoutSupport.swift
+Example/Pods/SnapKit/Sources/ConstraintLayoutSupportDSL.swift
+Example/Pods/SnapKit/Sources/ConstraintMaker.swift
+Example/Pods/SnapKit/Sources/ConstraintMakerEditable.swift
+Example/Pods/SnapKit/Sources/ConstraintMakerExtendable.swift
+Example/Pods/SnapKit/Sources/ConstraintMakerFinalizable.swift
+Example/Pods/SnapKit/Sources/ConstraintMakerPrioritizable.swift
+Example/Pods/SnapKit/Sources/ConstraintMakerRelatable+Extensions.swift
+Example/Pods/SnapKit/Sources/ConstraintMakerRelatable.swift
+Example/Pods/SnapKit/Sources/ConstraintMultiplierTarget.swift
+Example/Pods/SnapKit/Sources/ConstraintOffsetTarget.swift
+Example/Pods/SnapKit/Sources/ConstraintPriority.swift
+Example/Pods/SnapKit/Sources/ConstraintPriorityTarget.swift
+Example/Pods/SnapKit/Sources/ConstraintRelatableTarget.swift
+Example/Pods/SnapKit/Sources/ConstraintRelation.swift
+Example/Pods/SnapKit/Sources/ConstraintView+Extensions.swift
+Example/Pods/SnapKit/Sources/ConstraintView.swift
+Example/Pods/SnapKit/Sources/ConstraintViewDSL.swift
+Example/Pods/SnapKit/Sources/Debugging.swift
+Example/Pods/SnapKit/Sources/LayoutConstraint.swift
+Example/Pods/SnapKit/Sources/LayoutConstraintItem.swift
+Example/Pods/SnapKit/Sources/Typealiases.swift
+Example/Pods/SnapKit/Sources/UILayoutSupport+Extensions.swift
+Example/Pods/Target Support Files/SnapKit/SnapKit-dummy.m
+Example/Pods/Target Support Files/SnapKit/SnapKit-Info.plist
+Example/Pods/Target Support Files/SnapKit/SnapKit-prefix.pch
+Example/Pods/Target Support Files/SnapKit/SnapKit-umbrella.h
+Example/Pods/Target Support Files/SnapKit/SnapKit.debug.xcconfig
+Example/Pods/Target Support Files/SnapKit/SnapKit.modulemap
+Example/Pods/Target Support Files/SnapKit/SnapKit.release.xcconfig
