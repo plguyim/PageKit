@@ -8,15 +8,15 @@
 
 /* Begin PBXBuildFile section */
 		0738BB3D7E28BE8A4AF4AD64B23415A8 /* Pods-PageKit_Tests-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 63A087B7E874880DFE10F9713CFBCC79 /* Pods-PageKit_Tests-dummy.m */; };
+		078697AA1D8ACE40569A8018FDF15235 /* PageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A1DB84FFB7E01B57AD646F38826839 /* PageViewController.swift */; };
 		14A064FD06C848BC8E3C83FA894625D8 /* Pods-PageKit_Example-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 7762A6B10799A2D2FC784BDF339078F2 /* Pods-PageKit_Example-dummy.m */; };
 		351DF241D44E517945CF31543D23C851 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
-		3D1013272A77C8CB29603F4C792028D7 /* PageKit-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 40761908CB4F5C5EC014BD00DA2E3617 /* PageKit-dummy.m */; };
+		3FA3E8301FD8AB1963887FFFF3F9EA51 /* PageKit-dummy.m in Sources */ = {isa = PBXBuildFile; fileRef = 7EC7E3E6F0EE6F553184B7FE99774230 /* PageKit-dummy.m */; };
 		5EFB4CB457668A18BCFC50FD99FEBEF1 /* Pods-PageKit_Example-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 6E81AC75C457C505AB4A5E58343BA261 /* Pods-PageKit_Example-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
-		94A28B983928C97B1EADBCF7FF025503 /* PageKit-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 1744A0F1F44E9C525EAA9303058E9194 /* PageKit-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		94A28B983928C97B1EADBCF7FF025503 /* PageKit-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = E7B74F853CD2F66062DAF26A5E2BC2FF /* PageKit-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		B47EF7FD48367899FE392603386BF2CE /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
 		D4829DA3272B293A15C13255F0CAA4F8 /* Pods-PageKit_Tests-umbrella.h in Headers */ = {isa = PBXBuildFile; fileRef = 0624EF46C1370D9F64F725CEB5B933E2 /* Pods-PageKit_Tests-umbrella.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		F5D53C8C941B7606794A2E2682FFACC7 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */; };
-		FA3FF0FF52A194FA45742FBE408B77CA /* PageViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D25BF06CD40C85A86918BA2AD65D670 /* PageViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -39,36 +39,36 @@
 /* Begin PBXFileReference section */
 		0624EF46C1370D9F64F725CEB5B933E2 /* Pods-PageKit_Tests-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-PageKit_Tests-umbrella.h"; sourceTree = "<group>"; };
 		0DC0DABECA8EA09D5AC0B797A49E5E2C /* Pods-PageKit_Tests.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-PageKit_Tests.modulemap"; sourceTree = "<group>"; };
-		1286984E1A553923C3A0AD510838967E /* PageKit.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = PageKit.modulemap; sourceTree = "<group>"; };
-		1744A0F1F44E9C525EAA9303058E9194 /* PageKit-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "PageKit-umbrella.h"; sourceTree = "<group>"; };
-		1D25BF06CD40C85A86918BA2AD65D670 /* PageViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PageViewController.swift; path = PageKit/Classes/PageViewController.swift; sourceTree = "<group>"; };
-		297AA83B1A742967B8071D80BFEEBE37 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		384DDA2CB25005BD6479B5987C619DD4 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 		38AE88584ABF28CF7B1BB1EB55D8EC00 /* Pods-PageKit_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-PageKit_Tests.release.xcconfig"; sourceTree = "<group>"; };
-		40761908CB4F5C5EC014BD00DA2E3617 /* PageKit-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "PageKit-dummy.m"; sourceTree = "<group>"; };
+		42036A3BE1A9334E5846E2105CBB297F /* PageKit.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = PageKit.modulemap; sourceTree = "<group>"; };
 		4C2DC13E3A87102B2641551B50C31EE1 /* Pods-PageKit_Example-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-PageKit_Example-acknowledgements.markdown"; sourceTree = "<group>"; };
 		529B471AF5E8CF26A7DC19B3B5B95412 /* Pods-PageKit_Tests */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-PageKit_Tests"; path = Pods_PageKit_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		5B4F6ADC222191C41116C282E13FE153 /* PageKit.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = PageKit.debug.xcconfig; sourceTree = "<group>"; };
+		59A1DB84FFB7E01B57AD646F38826839 /* PageViewController.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = PageViewController.swift; path = PageKit/Classes/PageViewController.swift; sourceTree = "<group>"; };
+		5C2060FDEFB758FDCEAED0401E81D498 /* PageKit-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "PageKit-Info.plist"; sourceTree = "<group>"; };
 		5CC8B2A2C10DA398E787DB9B932309ED /* Pods-PageKit_Tests-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-PageKit_Tests-acknowledgements.plist"; sourceTree = "<group>"; };
 		5E59BD6D8FCD9CE29135325C3F1CA2AD /* Pods-PageKit_Example.modulemap */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.module; path = "Pods-PageKit_Example.modulemap"; sourceTree = "<group>"; };
+		632F952564C8B7D2DA1ADF63C9F67B92 /* PageKit.podspec */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; path = PageKit.podspec; sourceTree = "<group>"; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		63A087B7E874880DFE10F9713CFBCC79 /* Pods-PageKit_Tests-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-PageKit_Tests-dummy.m"; sourceTree = "<group>"; };
 		6E81AC75C457C505AB4A5E58343BA261 /* Pods-PageKit_Example-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "Pods-PageKit_Example-umbrella.h"; sourceTree = "<group>"; };
+		752FBBCCB9F0E8B0FCF0CE2550FE8B63 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; path = README.md; sourceTree = "<group>"; };
 		7762A6B10799A2D2FC784BDF339078F2 /* Pods-PageKit_Example-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "Pods-PageKit_Example-dummy.m"; sourceTree = "<group>"; };
-		7AFF215A3937820617C5071CC42D9006 /* PageKit.podspec */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; path = PageKit.podspec; sourceTree = "<group>"; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
-		7C216E5AA2AD3283D02789B7E70D12AE /* PageKit.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = PageKit.release.xcconfig; sourceTree = "<group>"; };
+		7EC7E3E6F0EE6F553184B7FE99774230 /* PageKit-dummy.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = "PageKit-dummy.m"; sourceTree = "<group>"; };
 		87DF99C658481A0D1EF193EA76006DF9 /* Pods-PageKit_Example-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-PageKit_Example-Info.plist"; sourceTree = "<group>"; };
 		89DD591BA0CE9E359B29C62BBA9D1DDC /* Pods-PageKit_Tests-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-PageKit_Tests-Info.plist"; sourceTree = "<group>"; };
 		91B5BB80DABD38A3B6BF4559C9A5E1DE /* Pods-PageKit_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-PageKit_Example.release.xcconfig"; sourceTree = "<group>"; };
-		954F1217A32418228BC2AA7670D9A10C /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
 		9B8BF95DE00D01EA93350844D864A534 /* Pods-PageKit_Example */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = "Pods-PageKit_Example"; path = Pods_PageKit_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
+		9D940727FF8FB9C785EB98E56350EF41 /* Podfile */ = {isa = PBXFileReference; explicitFileType = text.script.ruby; includeInIndex = 1; indentWidth = 2; lastKnownFileType = text; name = Podfile; path = ../Podfile; sourceTree = SOURCE_ROOT; tabWidth = 2; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		9FA25E8AA803BB9AEF54493AA1601401 /* Pods-PageKit_Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-PageKit_Tests.debug.xcconfig"; sourceTree = "<group>"; };
 		A0DCF6566EACF7CD15EE982EB7C2039D /* Pods-PageKit_Example-frameworks.sh */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.script.sh; path = "Pods-PageKit_Example-frameworks.sh"; sourceTree = "<group>"; };
-		D02E1605D1522D91D82EEA7B27759A38 /* PageKit-Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "PageKit-Info.plist"; sourceTree = "<group>"; };
+		B2BEF2E4813C9DA0BA81BC57A0FD6594 /* PageKit.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = PageKit.release.xcconfig; sourceTree = "<group>"; };
+		B57F9A4D53FBFDEFB65DF3CBE6029BF6 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; path = LICENSE; sourceTree = "<group>"; };
 		D22D032B50F6638F16436449E84BC5B1 /* Pods-PageKit_Tests-acknowledgements.markdown */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; path = "Pods-PageKit_Tests-acknowledgements.markdown"; sourceTree = "<group>"; };
-		D678F9D18358B1D7407087B71ABA49B0 /* PageKit-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "PageKit-prefix.pch"; sourceTree = "<group>"; };
 		DD1C355E4BCFA9A024B8CC762ED64940 /* Pods-PageKit_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = "Pods-PageKit_Example.debug.xcconfig"; sourceTree = "<group>"; };
 		E6C2E2D840C2F46686CA9A4A4837FA04 /* Pods-PageKit_Example-acknowledgements.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = "Pods-PageKit_Example-acknowledgements.plist"; sourceTree = "<group>"; };
+		E7B74F853CD2F66062DAF26A5E2BC2FF /* PageKit-umbrella.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "PageKit-umbrella.h"; sourceTree = "<group>"; };
+		F3E6993965AB6688E52B79F4986F09FE /* PageKit.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = PageKit.debug.xcconfig; sourceTree = "<group>"; };
+		FDFA8725E66B4A9BAC9FA30D0FD099D3 /* PageKit-prefix.pch */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = "PageKit-prefix.pch"; sourceTree = "<group>"; };
 		FEA27C5905B75176AABBFDDCE6D22773 /* PageKit */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; name = PageKit; path = PageKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -100,19 +100,15 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		1526F80F90619CF7DEFF6B790DE9DACF /* Support Files */ = {
+		0B858D466D86B44B374A39D11E38D648 /* PageKit */ = {
 			isa = PBXGroup;
 			children = (
-				1286984E1A553923C3A0AD510838967E /* PageKit.modulemap */,
-				40761908CB4F5C5EC014BD00DA2E3617 /* PageKit-dummy.m */,
-				D02E1605D1522D91D82EEA7B27759A38 /* PageKit-Info.plist */,
-				D678F9D18358B1D7407087B71ABA49B0 /* PageKit-prefix.pch */,
-				1744A0F1F44E9C525EAA9303058E9194 /* PageKit-umbrella.h */,
-				5B4F6ADC222191C41116C282E13FE153 /* PageKit.debug.xcconfig */,
-				7C216E5AA2AD3283D02789B7E70D12AE /* PageKit.release.xcconfig */,
+				59A1DB84FFB7E01B57AD646F38826839 /* PageViewController.swift */,
+				46DADF4E7E7A8E185767C7FA79D11A8C /* Pod */,
+				9958D202C4968469C5A92362CD44F499 /* Support Files */,
 			);
-			name = "Support Files";
-			path = "Example/Pods/Target Support Files/PageKit";
+			name = PageKit;
+			path = ../..;
 			sourceTree = "<group>";
 		};
 		25E78107B99DC380718A4A19E3FC19E5 /* Products */ = {
@@ -123,6 +119,16 @@
 				529B471AF5E8CF26A7DC19B3B5B95412 /* Pods-PageKit_Tests */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		46DADF4E7E7A8E185767C7FA79D11A8C /* Pod */ = {
+			isa = PBXGroup;
+			children = (
+				B57F9A4D53FBFDEFB65DF3CBE6029BF6 /* LICENSE */,
+				632F952564C8B7D2DA1ADF63C9F67B92 /* PageKit.podspec */,
+				752FBBCCB9F0E8B0FCF0CE2550FE8B63 /* README.md */,
+			);
+			name = Pod;
 			sourceTree = "<group>";
 		};
 		746245B30D11A3D37D9B26B757FB27C0 /* Targets Support Files */ = {
@@ -151,25 +157,19 @@
 			path = "Target Support Files/Pods-PageKit_Example";
 			sourceTree = "<group>";
 		};
-		ACE763E382C0E545F0E85518E8E202F2 /* PageKit */ = {
+		9958D202C4968469C5A92362CD44F499 /* Support Files */ = {
 			isa = PBXGroup;
 			children = (
-				1D25BF06CD40C85A86918BA2AD65D670 /* PageViewController.swift */,
-				B1CFBF82B5D30E10A5B49577B5F939B5 /* Pod */,
-				1526F80F90619CF7DEFF6B790DE9DACF /* Support Files */,
+				42036A3BE1A9334E5846E2105CBB297F /* PageKit.modulemap */,
+				7EC7E3E6F0EE6F553184B7FE99774230 /* PageKit-dummy.m */,
+				5C2060FDEFB758FDCEAED0401E81D498 /* PageKit-Info.plist */,
+				FDFA8725E66B4A9BAC9FA30D0FD099D3 /* PageKit-prefix.pch */,
+				E7B74F853CD2F66062DAF26A5E2BC2FF /* PageKit-umbrella.h */,
+				F3E6993965AB6688E52B79F4986F09FE /* PageKit.debug.xcconfig */,
+				B2BEF2E4813C9DA0BA81BC57A0FD6594 /* PageKit.release.xcconfig */,
 			);
-			name = PageKit;
-			path = ../..;
-			sourceTree = "<group>";
-		};
-		B1CFBF82B5D30E10A5B49577B5F939B5 /* Pod */ = {
-			isa = PBXGroup;
-			children = (
-				954F1217A32418228BC2AA7670D9A10C /* LICENSE */,
-				7AFF215A3937820617C5071CC42D9006 /* PageKit.podspec */,
-				297AA83B1A742967B8071D80BFEEBE37 /* README.md */,
-			);
-			name = Pod;
+			name = "Support Files";
+			path = "Example/Pods/Target Support Files/PageKit";
 			sourceTree = "<group>";
 		};
 		CF1408CF629C7361332E53B88F7BD30C = {
@@ -194,7 +194,7 @@
 		E090CD679210D090635DE41DCC8CDE66 /* Development Pods */ = {
 			isa = PBXGroup;
 			children = (
-				ACE763E382C0E545F0E85518E8E202F2 /* PageKit */,
+				0B858D466D86B44B374A39D11E38D648 /* PageKit */,
 			);
 			name = "Development Pods";
 			sourceTree = "<group>";
@@ -258,7 +258,7 @@
 			buildConfigurationList = 42F541360FB3AA0E1C09CA570715CEE3 /* Build configuration list for PBXNativeTarget "PageKit" */;
 			buildPhases = (
 				DBBD550F0B0742327D4492ED4CECB39F /* Headers */,
-				7657BB99877136FEC68F70C4C0E1CDFA /* Sources */,
+				94691C8B7939660EB60E90B452CF5FCE /* Sources */,
 				6F3A4276D39D20CD29D94902557EABC0 /* Frameworks */,
 				6B9CACB2ECAC4FB52833318E98BAC2E2 /* Resources */,
 			);
@@ -327,6 +327,8 @@
 				en,
 			);
 			mainGroup = CF1408CF629C7361332E53B88F7BD30C;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
 			productRefGroup = 25E78107B99DC380718A4A19E3FC19E5 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -371,12 +373,12 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		7657BB99877136FEC68F70C4C0E1CDFA /* Sources */ = {
+		94691C8B7939660EB60E90B452CF5FCE /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				3D1013272A77C8CB29603F4C792028D7 /* PageKit-dummy.m in Sources */,
-				FA3FF0FF52A194FA45742FBE408B77CA /* PageViewController.swift in Sources */,
+				3FA3E8301FD8AB1963887FFFF3F9EA51 /* PageKit-dummy.m in Sources */,
+				078697AA1D8ACE40569A8018FDF15235 /* PageViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -406,6 +408,41 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		0522BC9A82BE8926ABA9C1454AA266DB /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = B2BEF2E4813C9DA0BA81BC57A0FD6594 /* PageKit.release.xcconfig */;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/PageKit/PageKit-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/PageKit/PageKit-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/PageKit/PageKit.modulemap";
+				PRODUCT_MODULE_NAME = PageKit;
+				PRODUCT_NAME = PageKit;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 4.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Release;
+		};
 		0DB76FE1062CFE512CA28EA416991DF7 /* Release */ = {
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 91B5BB80DABD38A3B6BF4559C9A5E1DE /* Pods-PageKit_Example.release.xcconfig */;
@@ -477,42 +514,6 @@
 			};
 			name = Debug;
 		};
-		54D2EA9A79F7247BC2C0C85286BD31EB /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 7C216E5AA2AD3283D02789B7E70D12AE /* PageKit.release.xcconfig */;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GCC_PREFIX_HEADER = "Target Support Files/PageKit/PageKit-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/PageKit/PageKit-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MODULEMAP_FILE = "Target Support Files/PageKit/PageKit.modulemap";
-				PRODUCT_MODULE_NAME = PageKit;
-				PRODUCT_NAME = PageKit;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 4.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VALIDATE_PRODUCT = YES;
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Release;
-		};
 		7EE7A78859F657F6BEFC651185B43192 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -568,7 +569,8 @@
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRIP_INSTALLED_PRODUCT = NO;
-				SWIFT_OPTIMIZATION_LEVEL = "-Owholemodule";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
 				SYMROOT = "${SRCROOT}/../build";
 			};
@@ -603,6 +605,40 @@
 				PRODUCT_NAME = "$(TARGET_NAME:c99extidentifier)";
 				SDKROOT = iphoneos;
 				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+				VERSION_INFO_PREFIX = "";
+			};
+			name = Debug;
+		};
+		BFA6538E1102585ABB376A52319DCB38 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F3E6993965AB6688E52B79F4986F09FE /* PageKit.debug.xcconfig */;
+			buildSettings = {
+				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
+				CURRENT_PROJECT_VERSION = 1;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_MODULE_VERIFIER = NO;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_PREFIX_HEADER = "Target Support Files/PageKit/PageKit-prefix.pch";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Target Support Files/PageKit/PageKit-Info.plist";
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 9.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				MODULEMAP_FILE = "Target Support Files/PageKit/PageKit.modulemap";
+				PRODUCT_MODULE_NAME = PageKit;
+				PRODUCT_NAME = PageKit;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
+				SWIFT_INSTALL_OBJC_HEADER = YES;
+				SWIFT_VERSION = 4.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VERSIONING_SYSTEM = "apple-generic";
 				VERSION_INFO_PREFIX = "";
@@ -711,49 +747,14 @@
 			};
 			name = Release;
 		};
-		FE77330D9B5171FA9BA4C0E4076380E9 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 5B4F6ADC222191C41116C282E13FE153 /* PageKit.debug.xcconfig */;
-			buildSettings = {
-				CLANG_ENABLE_OBJC_WEAK = NO;
-				"CODE_SIGN_IDENTITY[sdk=appletvos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "";
-				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "";
-				CURRENT_PROJECT_VERSION = 1;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				ENABLE_MODULE_VERIFIER = NO;
-				ENABLE_USER_SCRIPT_SANDBOXING = NO;
-				GCC_PREFIX_HEADER = "Target Support Files/PageKit/PageKit-prefix.pch";
-				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = "Target Support Files/PageKit/PageKit-Info.plist";
-				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 10.0;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
-				MODULEMAP_FILE = "Target Support Files/PageKit/PageKit.modulemap";
-				PRODUCT_MODULE_NAME = PageKit;
-				PRODUCT_NAME = PageKit;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) ";
-				SWIFT_INSTALL_OBJC_HEADER = YES;
-				SWIFT_VERSION = 4.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-				VERSIONING_SYSTEM = "apple-generic";
-				VERSION_INFO_PREFIX = "";
-			};
-			name = Debug;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
 		42F541360FB3AA0E1C09CA570715CEE3 /* Build configuration list for PBXNativeTarget "PageKit" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				FE77330D9B5171FA9BA4C0E4076380E9 /* Debug */,
-				54D2EA9A79F7247BC2C0C85286BD31EB /* Release */,
+				BFA6538E1102585ABB376A52319DCB38 /* Debug */,
+				0522BC9A82BE8926ABA9C1454AA266DB /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

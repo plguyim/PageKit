@@ -9,7 +9,7 @@ EXTERNAL SOURCES:
     :path: "../"
 
 SPEC CHECKSUMS:
-  PageKit: 04aab75536bc6cca8cdcf61d69e9c7a0e1765f3b
+  PageKit: bd081bc2dd47d968f65b96dfb6bf381db3063012
 
 PODFILE CHECKSUM: 74b1909d48af094afd6bf48dad6f802223cd2b72
 

@@ -43,10 +43,10 @@
 		607FACEB1AFB9204008FA782 /* Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests.swift; sourceTree = "<group>"; };
 		792041488A354BC07E72758D /* Pods-PageKit_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PageKit_Example.release.xcconfig"; path = "Target Support Files/Pods-PageKit_Example/Pods-PageKit_Example.release.xcconfig"; sourceTree = "<group>"; };
 		95CEB4EAE53D6ABADA2950F7 /* Pods-PageKit_Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PageKit_Tests.debug.xcconfig"; path = "Target Support Files/Pods-PageKit_Tests/Pods-PageKit_Tests.debug.xcconfig"; sourceTree = "<group>"; };
-		B889D46E9066C811CC8E7CC6 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; name = README.md; path = ../README.md; sourceTree = "<group>"; };
-		C532BF0C28E0F904B22D8D30 /* PageKit.podspec */ = {isa = PBXFileReference; includeInIndex = 1; name = PageKit.podspec; path = ../PageKit.podspec; sourceTree = "<group>"; };
+		B889D46E9066C811CC8E7CC6 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
+		C532BF0C28E0F904B22D8D30 /* PageKit.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = PageKit.podspec; path = ../PageKit.podspec; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.ruby; };
 		E2B24644A049F230664C81AF /* Pods_PageKit_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_PageKit_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		F83F00A9F0D392F09D4AD913 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
+		F83F00A9F0D392F09D4AD913 /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -77,7 +77,6 @@
 				95CEB4EAE53D6ABADA2950F7 /* Pods-PageKit_Tests.debug.xcconfig */,
 				06A3ED24DE307F3EB3E63DA6 /* Pods-PageKit_Tests.release.xcconfig */,
 			);
-			name = Pods;
 			path = Pods;
 			sourceTree = "<group>";
 		};
@@ -227,6 +226,7 @@
 			developmentRegion = English;
 			hasScannedForEncodings = 0;
 			knownRegions = (
+				English,
 				en,
 				Base,
 			);
