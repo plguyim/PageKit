@@ -34,6 +34,10 @@ extension ViewController {
     @objc func presentExample() {
         let viewController = PresentedViewController(nibName: nil, bundle: nil)
         self.present(viewController, animated: true)
+//        let viewController = ContentViewController(index: 0)
+//        viewController.view.backgroundColor = .cyan
+//        self.present(viewController, animated: true)
+        
     }
     
 }

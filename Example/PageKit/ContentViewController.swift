@@ -48,25 +48,25 @@ extension ContentViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         
-        print("\(self) (\(self.index)) will appear")
+        print("\(self) (\(self.index)) will appear:\(animated)")
     }
     
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         
-        print("\(self) (\(self.index)) did appear")
+        print("\(self) (\(self.index)) did appear:\(animated)")
     }
     
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         
-        print("\(self) (\(self.index)) will disappear")
+        print("\(self) (\(self.index)) will disappear:\(animated)")
     }
     
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         
-        print("\(self) (\(self.index)) did disappear")
+        print("\(self) (\(self.index)) did disappear:\(animated)")
     }
     
     

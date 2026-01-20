@@ -56,7 +56,7 @@ open class PageViewController: UIViewController {
     
     weak open var dataSource: PageViewControllerDataSource?
     weak open var delegate: PageViewControllerDelegate?
-    
+        
     public init(configuration: Configuration) {
         self.configuration = configuration
         self.pages = Pages()
@@ -87,11 +87,17 @@ open class PageViewController: UIViewController {
     }
     
     public func setViewController(_ viewController: UIViewController) {
+        
+        let isNotFirstLoad = pages.current.isLoaded
+        
         cleanup()
         
-        pages.current.loadViewController(viewController: viewController, appearance: .didAppear)
+        pages.current.loadViewController(viewController: viewController)
         loadViewController(viewController: viewController)
-        pages.current.didAppear(animated: false)
+        
+        if isNotFirstLoad {
+            pages.current.didAppear(animated: false)
+        }
         
         view.setNeedsLayout()
     }
@@ -320,6 +326,30 @@ extension PageViewController {
         view.addSubview(scrollView)
     }
     
+    public override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+                
+        pages.current.willAppear(animated: animated)
+    }
+    
+    public override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        
+        pages.current.didAppear(animated: animated)
+    }
+    
+    public override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        
+        pages.current.willDisappear(animated: animated)
+    }
+    
+    public override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        
+        pages.current.didDisappear(animated: animated)
+    }
+    
     public override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         
@@ -344,6 +374,7 @@ extension PageViewController {
     public override var shouldAutomaticallyForwardAppearanceMethods: Bool {
         return false
     }
+    
 }
 
 extension PageViewController {
@@ -400,26 +431,6 @@ extension PageViewController {
     
     private func unloadViewController(viewController: UIViewController?) {
         guard let viewController = viewController else {
-            return
-        }
-        
-        viewController.view.removeFromSuperview()
-        viewController.removeFromParentViewController()
-        viewController.didMove(toParentViewController: nil)
-    }
-    
-    private func load(page: Page) {
-        
-        page.loadViewController()
-        
-        if case .loaded(let viewController) = page.state {
-            loadViewController(viewController: viewController)
-        }
-        
-    }
-    
-    private func unload(page: Page) {
-        guard case .loaded(let viewController) = page.state else {
             return
         }
         
