@@ -12,7 +12,7 @@ import PageKit
 
 class PresentedViewController: UIViewController {
     
-    let backgroundColors:[UIColor] = [.red, .orange, .green, .blue, .yellow]
+    let backgroundColors: [UIColor] = [.red, .orange, .green, .blue, .yellow]
     lazy var viewControllers:[UIViewController] = {
         var viewControllers = [UIViewController]()
         for (index, backgroundColor) in backgroundColors.enumerated() {
@@ -23,6 +23,12 @@ class PresentedViewController: UIViewController {
         return viewControllers
     }()
     
+    weak var titleBar: TitleBar?
+    var titleDict: [UIColor: String] = [.red: "0.red",
+                                        .orange: "1.orange",
+                                        .green: "2.green",
+                                        .blue: "3.blue",
+                                        .yellow: "4.yellow"]
 }
 
 extension PresentedViewController {
@@ -30,7 +36,17 @@ extension PresentedViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        view.backgroundColor = .brown
+        view.backgroundColor = .white
+        
+        let titleBar = TitleBar(frame: .zero)
+        titleBar.backgroundColor = .brown
+        view.addSubview(titleBar)
+        self.titleBar = titleBar
+                
+        titleBar.snp.makeConstraints { make in
+            make.top.left.right.equalTo(view)
+            make.height.equalTo(40)
+        }
         
         let pageViewController = PageViewController()
         pageViewController.delegate = self
@@ -43,7 +59,7 @@ extension PresentedViewController {
         pageViewController.view.snp.makeConstraints { make in
             make.left.equalTo(view.safeAreaLayoutGuide.snp.left).offset(10)
             make.right.equalTo(view.safeAreaLayoutGuide.snp.right).offset(-10)
-            make.top.equalTo(view.safeAreaLayoutGuide.snp.top).offset(20)
+            make.top.equalTo(titleBar.snp.bottom)
             make.bottom.equalTo(view.safeAreaLayoutGuide.snp.bottom)
         }
         
@@ -73,16 +89,33 @@ extension PresentedViewController: PageViewControllerDataSource {
 
 extension PresentedViewController: PageViewControllerDelegate {
     
-//    func pageViewControllerDidTransition(_ pageViewController: PageKit.PageViewController, withProcess process: CGFloat, from fromViewController: UIViewController, to toViewController: UIViewController?) {
-//
-//    }
-//
-//    func pageViewControllerWillBeginTransition(_ pageViewController: PageKit.PageViewController, from fromViewController: UIViewController, to toViewController: UIViewController?) {
-//
-//    }
-//
-//    func pageViewControllerDidEndTransition(_ pageViewController: PageKit.PageViewController, from fromViewController: UIViewController, to toViewController: UIViewController?) {
-//
-//    }
+    func pageViewControllerDidTransition(_ pageViewController: PageViewController,
+                                         withProcess process: CGFloat,
+                                         from fromViewController: UIViewController,
+                                         to toViewController: UIViewController?)
+    {
+        let from = fromViewController as! ContentViewController
+        let to = toViewController as? ContentViewController
+        
+        print("did transition with process:\(process), from:\(from.index), to:\(to?.index ?? -404)")
+        
+        
+    }
+    
+    func pageViewControllerWillBeginTransition(_ pageViewController: PageViewController,
+                                               from fromViewController: UIViewController,
+                                               to toViewController: UIViewController?)
+    {
+        let from = fromViewController as! ContentViewController
+        let to = toViewController as? ContentViewController
+        
+        print("will begin transition from:\(from.index), to:\(to?.index ?? -404)")
+    }
+    
+    func pageViewControllerDidEndTransition(_ pageViewController: PageViewController, at viewController: UIViewController) {
+        let viewController = viewController as! ContentViewController
+        
+        print("did end transition at:\(viewController.index)")
+    }
     
 }

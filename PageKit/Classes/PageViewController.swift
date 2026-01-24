@@ -27,8 +27,7 @@ public protocol PageViewControllerDelegate: AnyObject {
                                                to toViewController: UIViewController?)
     
     func pageViewControllerDidEndTransition(_ pageViewController: PageViewController,
-                                            from fromViewController: UIViewController,
-                                            to toViewController: UIViewController?)
+                                            at viewController: UIViewController)
 }
 
 extension PageViewControllerDelegate {
@@ -43,8 +42,7 @@ extension PageViewControllerDelegate {
                                                to toViewController: UIViewController?) {}
     
     public func pageViewControllerDidEndTransition(_ pageViewController: PageViewController,
-                                            from fromViewController: UIViewController,
-                                            to targetViewController: UIViewController?) {}
+                                            at viewController: UIViewController) {}
     
 }
 
@@ -480,7 +478,9 @@ extension PageViewController {
         
     }
     
+    // did end at previous page
     internal func didTransitionToPrevious() {
+        
         pages.next.unloadViewController()
         
         pages.movePosition(of: pages.current, to: pages.next)
@@ -491,7 +491,9 @@ extension PageViewController {
         }
     }
     
-    internal func didTransitinoToNext() {
+    // did end at next page
+    internal func didTransitionToNext() {
+        
         pages.previous.unloadViewController()
         
         pages.movePosition(of: pages.current, to: pages.previous)
@@ -500,6 +502,13 @@ extension PageViewController {
         pages.next.loadViewController { viewController in
             self.loadViewController(viewController: viewController)
         }
+    }
+    
+    // return to current page
+    internal func didTransitionToCurrent() {
+        
+        self.delegate?.pageViewControllerDidEndTransition(self,
+                                                          at: pages.current.viewController!)
     }
     
 }
@@ -537,9 +546,10 @@ extension PageViewController: UIScrollViewDelegate {
                 let offset = scrollView.contentOffset.x - pages.previous.minX!
                 
                 self.delegate?.pageViewControllerDidTransition(self,
-                                                  withProcess: 1.0,
-                                                  from: pages.current.viewController!,
-                                                  to: pages.previous.viewController)
+                                                               withProcess: 1.0,
+                                                               from: pages.current.viewController!,
+                                                               to: pages.previous.viewController)
+                
                 didTransitionToPrevious()
                 formatPCN(withOffset: offset)
             }
@@ -552,53 +562,66 @@ extension PageViewController: UIScrollViewDelegate {
                 let offset = scrollView.contentOffset.x - pages.current.maxX!
                 
                 self.delegate?.pageViewControllerDidTransition(self,
-                                                  withProcess: 1.0,
-                                                  from: pages.current.viewController!,
-                                                  to: pages.next.viewController)
-                didTransitinoToNext()
+                                                               withProcess: 1.0,
+                                                               from: pages.current.viewController!,
+                                                               to: pages.next.viewController)
+                
+                didTransitionToNext()
                 formatPCN(withOffset: offset)
             }
         }
                 
-        let process = (pages.current.minX! - scrollView.contentOffset.x) / pageWidth
-        if process > 0 {
+        let process = (scrollView.contentOffset.x - pages.current.minX!) / pageWidth
+        
+        if process < 0 {
             self.delegate?.pageViewControllerDidTransition(self,
-                                              withProcess: process,
-                                              from: pages.current.viewController!,
-                                              to: pages.previous.viewController)
+                                                           withProcess: min(1.0, abs(process)),
+                                                           from: pages.current.viewController!,
+                                                           to: pages.previous.viewController)
             
             if pages.previous.isLoaded {
+                if pages.previous.appearance != .willAppear {
+                    self.delegate?.pageViewControllerWillBeginTransition(self,
+                                                                         from: pages.current.viewController!,
+                                                                         to: pages.previous.viewController)
+                }
+                
                 pages.previous.willAppear()
                 pages.current.willDisappear()
                 pages.next.didDisappear()
             }
             
-        } else if process < 0 {
+        } else if process > 0 {
             self.delegate?.pageViewControllerDidTransition(self,
-                                              withProcess: abs(process),
-                                              from: pages.current.viewController!,
-                                              to: pages.next.viewController)
+                                                           withProcess: min(1.0, process),
+                                                           from: pages.current.viewController!,
+                                                           to: pages.next.viewController)
             
             if pages.next.isLoaded {
+                if pages.next.appearance != .willAppear {
+                    self.delegate?.pageViewControllerWillBeginTransition(self,
+                                                                         from: pages.current.viewController!,
+                                                                         to: pages.next.viewController)
+                }
+                
                 pages.next.willAppear()
                 pages.current.willDisappear()
                 pages.previous.didDisappear()
             }
             
         } else {
-            
             if pages.previous.appearance == .willAppear {
                 self.delegate?.pageViewControllerDidTransition(self,
                                                                withProcess: 0,
                                                                from: pages.current.viewController!,
                                                                to: pages.previous.viewController)
+                
             } else if pages.next.appearance == .willAppear {
                 self.delegate?.pageViewControllerDidTransition(self,
                                                                withProcess: 0,
                                                                from: pages.current.viewController!,
                                                                to: pages.next.viewController)
             }
-            
         }
     }
     
@@ -611,17 +634,23 @@ extension PageViewController: UIScrollViewDelegate {
         }
         
         if scrollView.contentOffset.x < pages.current.minX! {
+            
             didTransitionToPrevious()
             formatPCN(withOffset: 0)
 
         } else if scrollView.contentOffset.x > pages.current.minX! {
-            didTransitinoToNext()
+            
+            didTransitionToNext()
             formatPCN(withOffset: 0)
         }
+        
+        self.delegate?.pageViewControllerDidEndTransition(self,
+                                                          at: pages.current.viewController!)
         
         pages.previous.didDisappear(animated: true)
         pages.next.didDisappear(animated: true)
         pages.current.didAppear(animated: true)
+                
     }
     
 }
