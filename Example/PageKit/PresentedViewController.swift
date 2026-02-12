@@ -10,6 +10,8 @@ import UIKit
 import SnapKit
 import PageKit
 
+private let startIndex = 1
+
 class PresentedViewController: UIViewController {
     
     let backgroundColors: [UIColor] = [.red, .orange, .green, .blue, .yellow]
@@ -23,12 +25,14 @@ class PresentedViewController: UIViewController {
         return viewControllers
     }()
     
-    weak var titleBar: TitleBar?
-    var titleDict: [UIColor: String] = [.red: "0.red",
-                                        .orange: "1.orange",
-                                        .green: "2.green",
-                                        .blue: "3.blue",
-                                        .yellow: "4.yellow"]
+    weak var menuView: MenuView?
+    weak var pageViewController: PageViewController?
+    
+    var titles: [String] = ["0.red",
+                            "1.orange",
+                            "2.green",
+                            "3.blue",
+                            "4.yellow"]
 }
 
 extension PresentedViewController {
@@ -38,14 +42,15 @@ extension PresentedViewController {
         
         view.backgroundColor = .white
         
-        let titleBar = TitleBar(frame: .zero)
-        titleBar.backgroundColor = .brown
-        view.addSubview(titleBar)
-        self.titleBar = titleBar
+        let menuView = MenuView(frame: .zero, titles: titles)
+        menuView.backgroundColor = .brown
+        menuView.delegate = self
+        view.addSubview(menuView)
+        self.menuView = menuView
                 
-        titleBar.snp.makeConstraints { make in
+        menuView.snp.makeConstraints { make in
             make.top.left.right.equalTo(view)
-            make.height.equalTo(40)
+            make.height.equalTo(50)
         }
         
         let pageViewController = PageViewController()
@@ -56,66 +61,98 @@ extension PresentedViewController {
         view.addSubview(pageViewController.view)
         pageViewController.didMove(toParentViewController: self)
         
+        self.pageViewController = pageViewController
+        
         pageViewController.view.snp.makeConstraints { make in
             make.left.equalTo(view.safeAreaLayoutGuide.snp.left).offset(10)
             make.right.equalTo(view.safeAreaLayoutGuide.snp.right).offset(-10)
-            make.top.equalTo(titleBar.snp.bottom)
+            make.top.equalTo(menuView.snp.bottom)
             make.bottom.equalTo(view.safeAreaLayoutGuide.snp.bottom)
         }
         
-        pageViewController.setViewController(viewControllers[2])
+        pageViewController.setViewController(viewControllers[startIndex])
+        menuView.start(at: startIndex)
     }
     
 }
 
 extension PresentedViewController: PageViewControllerDataSource {
     
-    func formatedIndex(index: Int) -> Int {
+    private var isLooped: Bool {
+        return false
+    }
+    
+    private func formatedIndex(_ index: Int) -> Int {
         let max = viewControllers.count
         return ((index % max) + max) % max
     }
     
     func pageViewController(_ pageViewController: PageViewController, viewControllerBefore viewController: UIViewController) -> UIViewController? {
-        let index = viewControllers.firstIndex(of: viewController)
-        return viewControllers[formatedIndex(index: index!-1)]
+        let index = viewControllers.firstIndex(of: viewController)!
+        
+        if isLooped {
+            return viewControllers[formatedIndex(index-1)]
+        }
+        
+        if index-1 < 0 {
+            return nil
+        }
+        
+        return viewControllers[index-1]
     }
     
     func pageViewController(_ pageViewController: PageViewController, viewControllerAfter viewController: UIViewController) -> UIViewController? {
-        let index = viewControllers.firstIndex(of: viewController)
-        return viewControllers[formatedIndex(index: index!+1)]
+        let index = viewControllers.firstIndex(of: viewController)!
+        
+        if isLooped {
+            return viewControllers[formatedIndex(index+1)]
+        }
+        
+        if index+1 > viewControllers.count-1 {
+            return nil
+        }
+        
+        return viewControllers[index+1]
     }
     
 }
 
 extension PresentedViewController: PageViewControllerDelegate {
     
+    func pageViewControllerWillBeginTransition(_ pageViewController: PageViewController,
+                                               from fromViewController: UIViewController,
+                                               to toViewController: UIViewController)
+    {
+        let fromIndex = viewControllers.firstIndex(of: fromViewController)
+        let toIndex = viewControllers.firstIndex(of: toViewController)
+        
+        menuView?.willTransition(from: fromIndex!, to: toIndex!)
+    }
+    
+    
     func pageViewControllerDidTransition(_ pageViewController: PageViewController,
                                          withProcess process: CGFloat,
                                          from fromViewController: UIViewController,
-                                         to toViewController: UIViewController?)
+                                         to toViewController: UIViewController)
     {
-        let from = fromViewController as! ContentViewController
-        let to = toViewController as? ContentViewController
+        menuView?.didTransition(with: process)
         
-        print("did transition with process:\(process), from:\(from.index), to:\(to?.index ?? -404)")
-        
-        
-    }
-    
-    func pageViewControllerWillBeginTransition(_ pageViewController: PageViewController,
-                                               from fromViewController: UIViewController,
-                                               to toViewController: UIViewController?)
-    {
-        let from = fromViewController as! ContentViewController
-        let to = toViewController as? ContentViewController
-        
-        print("will begin transition from:\(from.index), to:\(to?.index ?? -404)")
     }
     
     func pageViewControllerDidEndTransition(_ pageViewController: PageViewController, at viewController: UIViewController) {
-        let viewController = viewController as! ContentViewController
+        let index = viewControllers.firstIndex(of: viewController)
+        menuView?.didTransitionEnded(at: index!)
+    }
+    
+}
+
+extension PresentedViewController: MenuViewDelegate {
+    
+    func menuView(_ menuView: MenuView, didSelectedAt index: Int) {
         
-        print("did end transition at:\(viewController.index)")
+        let viewController = viewControllers[index]
+        pageViewController?.setViewController(viewController)
+        
     }
     
 }

@@ -31,7 +31,7 @@ class ViewController: UIViewController {
 
 extension ViewController {
     
-    @objc func presentExample() {
+    @objc func presentExample(_ sender: UIButton) {
         let viewController = PresentedViewController(nibName: nil, bundle: nil)
         self.present(viewController, animated: true)
 //        let viewController = ContentViewController(index: 0)
