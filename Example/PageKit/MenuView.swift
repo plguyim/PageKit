@@ -73,7 +73,6 @@ class MenuView: UIView {
         }
         
         currentIndex = index
-//        scroll(to: index)
     }
     
     deinit {
@@ -222,11 +221,6 @@ extension MenuView {
             return
         }
                 
-//        let fromFrame = menuButtons[fromIndex].frame
-//        let toFrame = menuButtons[toIndex].frame
-        
-        print("### from:\(fromIndex), to:\(toIndex)")
-        
         self.fromButton = menuButtons[fromIndex]
         self.toButton = menuButtons[toIndex]
         
@@ -254,12 +248,6 @@ extension MenuView {
                                              height: lineHeight)
             }
             
-            if relativeProcess == 1.0 {
-                print("### 0~0.5:")
-                print("### frame:\(underLineView.frame)")
-                print("### offsetX:\(offsetX)")
-            }
-            
         } else {
 
             let relativeProcess = (process - 0.5) * 2
@@ -281,12 +269,6 @@ extension MenuView {
                                              height: lineHeight)
             }
             
-            if relativeProcess == 1.0 {
-                print("### 0.5~1.0:")
-                print("### frame:\(underLineView.frame)")
-                print("### offsetX:\(offsetX)")
-            }
-            
         }
         
     }
@@ -295,8 +277,7 @@ extension MenuView {
 
         currentIndex = index
         
-        print("############# did end at:\(index)")
-        print("############# frame:\(underLineView.frame)")
+        scroll(to: index, animated: true)
     }
     
 }
