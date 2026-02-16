@@ -304,8 +304,8 @@ extension PageViewController {
             guard isLoaded else {
                 return
             }
-            
-            if appearance == .didAppear {
+                        
+            if [.didAppear, .willAppear].contains(appearance) {
                 appearance = .willDisappear
                 viewController!.beginAppearanceTransition(false, animated: animated)
             }
@@ -317,8 +317,8 @@ extension PageViewController {
             }
             
             if appearance != .didAppear {
-                
-                if appearance == .willDisappear || appearance == .initial {
+                                
+                if [.willDisappear, .didDisappear, .initial].contains(appearance) {
                     viewController!.beginAppearanceTransition(true, animated: animated)
                 }
                 
@@ -627,13 +627,13 @@ extension PageViewController: UIScrollViewDelegate {
         } else {
             if pages.previous.appearance == .willAppear && pages.previous.isLoaded {
                 self.delegate?.pageViewControllerDidTransition(self,
-                                                               withProcess: 0,
+                                                               withProcess: 0.0,
                                                                from: pages.current.viewController!,
                                                                to: pages.previous.viewController!)
                 
             } else if pages.next.appearance == .willAppear && pages.next.isLoaded {
                 self.delegate?.pageViewControllerDidTransition(self,
-                                                               withProcess: 0,
+                                                               withProcess: 0.0,
                                                                from: pages.current.viewController!,
                                                                to: pages.next.viewController!)
             }

@@ -222,49 +222,81 @@ extension MenuView {
             return
         }
                 
-        let fromFrame = menuButtons[fromIndex].frame
-        let toFrame = menuButtons[toIndex].frame
+//        let fromFrame = menuButtons[fromIndex].frame
+//        let toFrame = menuButtons[toIndex].frame
+        
+        print("### from:\(fromIndex), to:\(toIndex)")
         
         self.fromButton = menuButtons[fromIndex]
         self.toButton = menuButtons[toIndex]
         
-        animator?.stopAnimation(true)
-        animator = UIViewPropertyAnimator(duration: animationDuration, curve: .easeIn)
-        
-        animator?.addAnimations({ [unowned self] in
-            UIView.animateKeyframes(withDuration: animationDuration, delay: 0.0) {
-                
-                print("start")
-                
-                UIView.addKeyframe(withRelativeStartTime: 0.0, relativeDuration: 0.5) {
-                    self.underLineView.frame = CGRect(x: fromFrame.midX - 0.5*lineWidth,
-                                                      y: fromFrame.maxY,
-                                                      width: toFrame.midX - fromFrame.midX,
-                                                      height: lineHeight)
-                }
-
-                UIView.addKeyframe(withRelativeStartTime: 0.5, relativeDuration: 1.0) {
-                    self.underLineView.frame = CGRect(x: toFrame.midX - 0.5*lineWidth,
-                                                      y: fromFrame.maxY,
-                                                      width: lineWidth,
-                                                      height: lineHeight)
-                }
-            }
-        })
-        animator?.pauseAnimation()
-        
     }
     
     func didTransition(with process: CGFloat) {
-        animator?.fractionComplete = process
+        guard let fromFrame = fromButton?.frame, let toFrame = toButton?.frame else {
+            return
+        }
+        
+        if process <= 0.5 {
+            let relativeProcess = 2 * process
+            let offsetX = (toFrame.midX - fromFrame.midX) * relativeProcess
+            
+            if fromFrame.midX < toFrame.midX {
+                underLineView.frame = CGRect(x: fromFrame.midX - 0.5*lineWidth,
+                                             y: fromFrame.maxY,
+                                             width: lineWidth + abs(offsetX),
+                                             height: lineHeight)
+            } else {
+                
+                underLineView.frame = CGRect(x: (fromFrame.midX - 0.5*lineWidth) + offsetX,
+                                             y: fromFrame.maxY,
+                                             width: lineWidth + abs(offsetX),
+                                             height: lineHeight)
+            }
+            
+            if relativeProcess == 1.0 {
+                print("### 0~0.5:")
+                print("### frame:\(underLineView.frame)")
+                print("### offsetX:\(offsetX)")
+            }
+            
+        } else {
+
+            let relativeProcess = (process - 0.5) * 2
+            let offsetX = (toFrame.midX - fromFrame.midX) * relativeProcess
+            
+            if fromFrame.midX < toFrame.midX {
+                let maxX = (toFrame.midX + 0.5*lineWidth)
+                let minX = (fromFrame.midX - 0.5*lineWidth) + offsetX
+                underLineView.frame = CGRect(x: minX,
+                                             y: toFrame.maxY,
+                                             width: maxX - minX,
+                                             height: lineHeight)
+            } else {
+                let maxX = (fromFrame.midX + 0.5*lineWidth) + offsetX
+                let minX = toFrame.midX - 0.5*lineWidth
+                underLineView.frame = CGRect(x: toFrame.midX - 0.5*lineWidth,
+                                             y: toFrame.maxY,
+                                             width: maxX - minX,
+                                             height: lineHeight)
+            }
+            
+            if relativeProcess == 1.0 {
+                print("### 0.5~1.0:")
+                print("### frame:\(underLineView.frame)")
+                print("### offsetX:\(offsetX)")
+            }
+            
+        }
+        
     }
     
     func didTransitionEnded(at index:Int) {
-        print("## stop")
 
-        animator?.stopAnimation(true)
-        animator = nil
         currentIndex = index
+        
+        print("############# did end at:\(index)")
+        print("############# frame:\(underLineView.frame)")
     }
     
 }
