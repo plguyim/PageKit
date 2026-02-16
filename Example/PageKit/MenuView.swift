@@ -238,10 +238,9 @@ extension MenuView {
             if fromFrame.midX < toFrame.midX {
                 underLineView.frame = CGRect(x: fromFrame.midX - 0.5*lineWidth,
                                              y: fromFrame.maxY,
-                                             width: lineWidth + abs(offsetX),
+                                             width: lineWidth + offsetX,
                                              height: lineHeight)
             } else {
-                
                 underLineView.frame = CGRect(x: (fromFrame.midX - 0.5*lineWidth) + offsetX,
                                              y: fromFrame.maxY,
                                              width: lineWidth + abs(offsetX),
@@ -254,18 +253,17 @@ extension MenuView {
             let offsetX = (toFrame.midX - fromFrame.midX) * relativeProcess
             
             if fromFrame.midX < toFrame.midX {
-                let maxX = (toFrame.midX + 0.5*lineWidth)
-                let minX = (fromFrame.midX - 0.5*lineWidth) + offsetX
-                underLineView.frame = CGRect(x: minX,
+                let currentX = (fromFrame.midX - 0.5*lineWidth) + offsetX
+                let width = (toFrame.midX - fromFrame.midX + lineWidth) - offsetX
+                underLineView.frame = CGRect(x: currentX,
                                              y: toFrame.maxY,
-                                             width: maxX - minX,
+                                             width: width,
                                              height: lineHeight)
             } else {
-                let maxX = (fromFrame.midX + 0.5*lineWidth) + offsetX
-                let minX = toFrame.midX - 0.5*lineWidth
+                let width = (fromFrame.midX - toFrame.midX + lineWidth) - abs(offsetX)
                 underLineView.frame = CGRect(x: toFrame.midX - 0.5*lineWidth,
                                              y: toFrame.maxY,
-                                             width: maxX - minX,
+                                             width: width,
                                              height: lineHeight)
             }
             

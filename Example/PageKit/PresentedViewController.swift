@@ -28,9 +28,6 @@ class PresentedViewController: UIViewController {
     weak var menuView: MenuView?
     weak var pageViewController: PageViewController?
     
-    var toVC: UIViewController?
-    
-    
     var titles: [String] = ["0.red",
                             "1.orange",
                             "2.green",
@@ -129,9 +126,7 @@ extension PresentedViewController: PageViewControllerDelegate {
         let fromIndex = viewControllers.firstIndex(of: fromViewController)
         let toIndex = viewControllers.firstIndex(of: toViewController)
         
-        menuView?.willTransition(from: fromIndex!, to: toIndex!)
-        
-        self.toVC = toViewController
+        menuView?.willTransition(from: fromIndex!, to: toIndex!)        
     }
     
     
@@ -141,14 +136,6 @@ extension PresentedViewController: PageViewControllerDelegate {
                                          to toViewController: UIViewController)
     {
         menuView?.didTransition(with: process)
-        
-        if toVC != toViewController {
-            let fromIndex = viewControllers.firstIndex(of: fromViewController)
-            let toIndex = viewControllers.firstIndex(of: toViewController)
-            print("######## 不等")
-            print("######## process:\(process)")
-            print("######## 不等后, from:\(fromIndex), to:\(toIndex)")
-        }
     }
     
     func pageViewControllerDidEndTransition(_ pageViewController: PageViewController, at viewController: UIViewController) {
